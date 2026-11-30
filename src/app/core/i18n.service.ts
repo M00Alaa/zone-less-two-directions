@@ -3,7 +3,7 @@ import { isPlatformBrowser } from '@angular/common';
 import { L, Lang, localizedPath } from './lang';
 import { UI, fill } from '../data/ui';
 
-const ARABIC_FONT = '/fonts/plex-arabic-400.woff2';
+const ARABIC_FONTS = ['/fonts/plex-arabic-400.woff2', '/fonts/plex-arabic-600.woff2'];
 
 /**
  * Current language. Driven by the URL (/ar/... = Arabic), set by the route guard in app.routes.ts
@@ -52,19 +52,21 @@ export class I18n {
 
   private syncFontPreload(lang: Lang): void {
     const head = this.doc.head;
-    let link = head.querySelector<HTMLLinkElement>('link[data-font="ar"]');
+    const links = head.querySelectorAll<HTMLLinkElement>('link[data-font="ar"]');
     if (lang !== 'ar') {
-      link?.remove();
+      links.forEach((l) => l.remove());
       return;
     }
-    if (link) return;
-    link = this.doc.createElement('link');
-    link.rel = 'preload';
-    link.as = 'font';
-    link.type = 'font/woff2';
-    link.href = ARABIC_FONT;
-    link.crossOrigin = 'anonymous';
-    link.setAttribute('data-font', 'ar');
-    head.appendChild(link);
+    if (links.length) return;
+    for (const href of ARABIC_FONTS) {
+      const link = this.doc.createElement('link');
+      link.rel = 'preload';
+      link.as = 'font';
+      link.type = 'font/woff2';
+      link.href = href;
+      link.crossOrigin = 'anonymous';
+      link.setAttribute('data-font', 'ar');
+      head.appendChild(link);
+    }
   }
 }

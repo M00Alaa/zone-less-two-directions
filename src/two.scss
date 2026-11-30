@@ -603,7 +603,10 @@ a.idx__row[target] .idx__go .icon { transform: none; }
 }
 
 /* Below-the-fold sections skip style/layout/paint until they approach the viewport. */
-.work, .rtl-case, .exp, .about-strip, .ftr { content-visibility: auto; contain-intrinsic-size: auto 1000px; }
+.marquee, .manifesto, .work, .rtl-case, .exp, .about-strip, .ftr { content-visibility: auto; contain-intrinsic-size: auto 1000px; }
+.marquee { contain-intrinsic-size: auto 420px; }
+p { text-wrap: wrap; }
+.hero__lead, .sec-title, .manifesto__text { text-wrap: balance; }
 
 /* Pre-split words (home titles) and SplitText words share one look: each word is a mask. */
 .sw { display: inline-block; overflow: clip; overflow-clip-margin: 0.12em; vertical-align: top; padding-block: 0.04em; margin-block: -0.04em; }
