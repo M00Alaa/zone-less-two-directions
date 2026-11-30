@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zone-less-two-directions.vercel.app/sitemap.xml
